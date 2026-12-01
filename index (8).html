@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desconto em seguidores | Seguidores Brasil</title>
+<meta name="description" content="Resgate seu desconto e conheça os pacotes de seguidores do Seguidores Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --grafite: #25272c;
+    --grafite-escuro: #1a1b1f;
+    --grafite-claro: #34373e;
+    --texto: #f3f1ec;
+    --texto-suave: #a9adb8;
+    --rosa: #ff3d7f;
+    --laranja: #ff9a3d;
+    --amarelo: #ffd23f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background:
+      radial-gradient(1200px 700px at 50% -10%, var(--grafite-claro), transparent 60%),
+      var(--grafite);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+    overflow: hidden;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  /* ---------- fundo animado ---------- */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: .28;
+    pointer-events: none;
+    animation: flutuar 14s ease-in-out infinite alternate;
+  }
+  .orb.a { width: 340px; height: 340px; background: var(--rosa); top: -80px; left: -100px; }
+  .orb.b { width: 300px; height: 300px; background: var(--laranja); bottom: -90px; right: -90px; animation-delay: -6s; }
+  @keyframes flutuar {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(50px, 40px) scale(1.15); }
+  }
+
+  .subindo {
+    position: fixed;
+    bottom: -60px;
+    font-size: 1.6rem;
+    opacity: 0;
+    pointer-events: none;
+    animation: subir linear infinite;
+    will-change: transform, opacity;
+  }
+  @keyframes subir {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .55; }
+    90%  { opacity: .35; }
+    100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+
+  /* ---------- conteúdo ---------- */
+  main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+  }
+
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--grafite-escuro);
+    border: 1px solid #44474f;
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 26px;
+    animation: entrar .7s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  .selo i {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--rosa);
+    box-shadow: 0 0 0 0 rgba(255,61,127,.7);
+    animation: ping 1.6s infinite;
+  }
+  @keyframes ping {
+    70%  { box-shadow: 0 0 0 10px rgba(255,61,127,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,61,127,0); }
+  }
+
+  h1 {
+    font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.3rem, 10vw, 3.3rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+    animation: entrar .7s .12s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--rosa), var(--laranja), var(--amarelo), var(--rosa));
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    animation: brilho-texto 5s linear infinite;
+  }
+  @keyframes brilho-texto { to { background-position: 250% 0; } }
+
+  .lead {
+    font-size: 1.08rem;
+    color: var(--texto-suave);
+    margin: 0 auto 32px;
+    max-width: 36ch;
+    animation: entrar .7s .24s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(22px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- botão ---------- */
+  .btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(100deg, var(--rosa), var(--laranja));
+    color: #fff;
+    font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-decoration: none;
+    padding: 20px 22px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255,61,127,.35);
+    animation:
+      entrar .7s .36s cubic-bezier(.2,.9,.3,1.2) both,
+      pulsar 2.2s 1.2s ease-in-out infinite;
+    transition: filter .15s ease;
+  }
+  .btn::after {            /* faixa de brilho que atravessa o botão */
+    content: "";
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg);
+    animation: varrer 3s 1.6s ease-in-out infinite;
+  }
+  @keyframes varrer {
+    0%   { left: -80%; }
+    45%, 100% { left: 140%; }
+  }
+  @keyframes pulsar {
+    0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(255,61,127,.35); }
+    50%      { transform: scale(1.035); box-shadow: 0 14px 42px rgba(255,154,61,.5); }
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { transform: scale(.97); animation-play-state: paused; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .note {
+    margin-top: 22px;
+    font-size: .88rem;
+    color: var(--texto-suave);
+    animation: entrar .7s .5s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .subindo { display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div id="flutuantes" aria-hidden="true"></div>
+
+  <main>
+    <div class="selo"><i></i> Desconto disponível agora</div>
+    <h1>Seu desconto em <span class="grad">seguidores</span> está liberado</h1>
+    <p class="lead">Toque no botão para ir ao site, escolher seu pacote e aplicar o desconto.</p>
+
+    <a id="cta" class="btn" href="https://seguidoresbrasil.sbs/" rel="noopener">Resgatar Meu Desconto</a>
+
+    <p class="note">Você será levado ao site oficial seguidoresbrasil.sbs.</p>
+  </main>
+
+<script>
+  (function () {
+    var DESTINO = "https://seguidoresbrasil.sbs/";
+    var cta = document.getElementById("cta");
+
+    // Repassa parâmetros da URL (utm_source, utm_campaign etc.) para o site principal
+    function montarUrl() {
+      try {
+        var url = new URL(DESTINO);
+        new URLSearchParams(window.location.search).forEach(function (valor, chave) {
+          url.searchParams.set(chave, valor);
+        });
+        return url.toString();
+      } catch (e) {
+        return DESTINO;
+      }
+    }
+
+    var destinoFinal = montarUrl();
+    cta.setAttribute("href", destinoFinal);
+    cta.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      window.location.href = destinoFinal;
+    });
+
+    // Ícones subindo no fundo (curtidas, estrelas, etc.)
+    var icones = ["❤️", "⭐", "👍", "💬", "✨"];
+    var caixa = document.getElementById("flutuantes");
+    for (var i = 0; i < 14; i++) {
+      var el = document.createElement("span");
+      el.className = "subindo";
+      el.textContent = icones[i % icones.length];
+      el.style.left = (Math.random() * 96) + "vw";
+      el.style.fontSize = (1.1 + Math.random() * 1.4) + "rem";
+      el.style.animationDuration = (9 + Math.random() * 9) + "s";
+      el.style.animationDelay = (-Math.random() * 14) + "s";
+      caixa.appendChild(el);
+    }
+  })();
+</script>
+</body>
+</html>
